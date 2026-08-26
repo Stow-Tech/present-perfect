@@ -1,0 +1,3738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Present Perfect | Academic English Grammar</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================
+   PRESENT PERFECT
+   ELITE ACADEMIC / CAMBRIDGE-INSPIRED PRESENTATION
+   Colors inspired by the supplied blue/red logo
+   ========================================================== */
+
+:root{
+    --navy:#063d78;
+    --navy-dark:#082b50;
+    --navy-soft:#315f8c;
+
+    --red:#ef1f2b;
+    --red-dark:#bd1821;
+    --red-soft:#fff0f0;
+
+    --cream:#f8f0e2;
+    --cream-light:#fffaf2;
+    --cream-dark:#eadcc5;
+
+    --paper:#f6f8fb;
+    --white:#ffffff;
+
+    --ink:#14273c;
+    --muted:#617487;
+    --border:#d8e1e9;
+
+    --success:#287458;
+    --shadow:0 18px 50px rgba(5,45,83,.10);
+
+    --display:'Cormorant Garamond', Georgia, serif;
+    --sans:'Inter', Arial, sans-serif;
+}
+
+/* -------------------- RESET -------------------- */
+
+*{
+    box-sizing:border-box;
+}
+
+html,
+body{
+    margin:0;
+    width:100%;
+    height:100%;
+    background:var(--paper);
+}
+
+body{
+    font-family:var(--sans);
+    color:var(--ink);
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+}
+
+button{
+    font-family:inherit;
+}
+
+::selection{
+    background:var(--red);
+    color:#fff;
+}
+
+/* ==========================================================
+   PRESENTATION DECK
+   ========================================================== */
+
+.deck{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(6,61,120,.06), transparent 28%),
+        linear-gradient(135deg,#fafbfd 0%,#f3f6fa 100%);
+}
+
+.slide{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    padding:
+        clamp(26px,4vw,58px)
+        clamp(35px,5vw,75px)
+        110px;
+
+    overflow-y:auto;
+
+    opacity:0;
+    visibility:hidden;
+
+    transform:translateY(14px);
+
+    transition:
+        opacity .4s ease,
+        transform .4s ease,
+        visibility 0s linear .4s;
+}
+
+.slide.active{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+    transition:
+        opacity .4s ease,
+        transform .4s ease;
+    z-index:2;
+}
+
+.slide::-webkit-scrollbar{
+    width:7px;
+}
+
+.slide::-webkit-scrollbar-thumb{
+    background:#c9d5df;
+    border-radius:10px;
+}
+
+/* ==========================================================
+   DECORATIVE ACADEMIC GRAPHICS
+   ========================================================== */
+
+.top-stripe{
+    position:fixed;
+    z-index:10;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:6px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--navy-dark) 0%,
+            var(--navy) 55%,
+            var(--red) 55%,
+            var(--red) 100%
+        );
+}
+
+.corner-arc{
+    position:absolute;
+    width:340px;
+    height:180px;
+
+    right:-80px;
+    top:-55px;
+
+    border:13px solid var(--red);
+    border-left-color:transparent;
+    border-bottom-color:transparent;
+
+    border-radius:50%;
+
+    transform:rotate(11deg);
+
+    opacity:.06;
+    pointer-events:none;
+}
+
+.corner-arc::after{
+    content:"";
+
+    position:absolute;
+    width:300px;
+    height:150px;
+
+    top:27px;
+    right:17px;
+
+    border:10px solid var(--navy);
+    border-left-color:transparent;
+    border-bottom-color:transparent;
+
+    border-radius:50%;
+}
+
+.left-rule{
+    position:absolute;
+    top:0;
+    left:0;
+    width:6px;
+    height:100%;
+
+    background:linear-gradient(
+        to bottom,
+        var(--navy),
+        var(--navy) 72%,
+        var(--red) 72%
+    );
+
+    opacity:.95;
+}
+
+/* ==========================================================
+   TYPOGRAPHY
+   ========================================================== */
+
+.eyebrow{
+    display:flex;
+    align-items:center;
+    gap:11px;
+
+    margin-bottom:11px;
+
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+
+    color:var(--red);
+}
+
+.eyebrow-line{
+    width:30px;
+    height:2px;
+    background:var(--red);
+}
+
+h1,
+h2,
+h3{
+    margin:0;
+    font-family:var(--display);
+    color:var(--navy-dark);
+}
+
+.headline{
+    width:min(1400px,100%);
+    max-width:none;
+
+    margin-left:auto;
+    margin-right:auto;
+
+    font-size:clamp(30px,4vw,48px);
+    line-height:1.03;
+    font-weight:700;
+
+    text-align:left;
+}
+
+.dek{
+    width:min(1400px,100%);
+    max-width:none;
+
+    margin:12px auto 0;
+
+    font-family:var(--sans);
+    font-size:clamp(14px,1.5vw,17px);
+    line-height:1.65;
+
+    color:var(--muted);
+
+    text-align:left;
+}
+
+
+/* Keep the rest of each slide aligned
+   to the same central academic column */
+
+.slide:not(.s-title) > .eyebrow,
+.slide:not(.s-title) > .grammar-stack,
+.slide:not(.s-title) > .content-grid,
+.slide:not(.s-title) > .timeline,
+.slide:not(.s-title) > .signal-grid,
+.slide:not(.s-title) > .rule-box,
+.slide:not(.s-title) > .academic-note,
+.slide:not(.s-title) > .exercise-wrap,
+.slide:not(.s-title) > .sort-wrap{
+    width:min(1400px,100%);
+    max-width:none;
+
+    margin-left:auto;
+    margin-right:auto;
+}
+
+strong{
+    color:var(--navy-dark);
+}
+
+/* ==========================================================
+   TITLE SLIDE
+   ========================================================== */
+
+.s-title{
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    text-align:center;
+}
+
+.title-small{
+    margin-bottom:18px;
+
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+
+    color:var(--navy-soft);
+}
+
+.title-main{
+    width:min(1200px,100%);
+    max-width:none;
+
+    margin-left:auto;
+    margin-right:auto;
+
+    font-size:clamp(56px,8vw,102px);
+    font-weight:700;
+    line-height:.84;
+
+    letter-spacing:-.03em;
+
+    text-align:center;
+}
+
+.title-main .present{
+    color:var(--navy-dark);
+}
+
+.title-main .perfect{
+    color:var(--red);
+}
+
+.title-rule{
+    width:min(420px,72%);
+    height:4px;
+
+    margin:28px 0 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--navy) 0%,
+            var(--navy) 74%,
+            var(--red) 74%,
+            var(--red) 100%
+        );
+}
+
+.subtitle{
+    width:min(900px,100%);
+    max-width:none;
+
+    margin:0 auto;
+
+    font-family:var(--display);
+    font-size:clamp(20px,2.4vw,28px);
+    line-height:1.35;
+
+    color:var(--navy-soft);
+
+    text-align:center;
+}
+
+.preview-row{
+    width:100%;
+
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+
+    gap:9px;
+
+    margin-top:31px;
+}
+
+.pill{
+    padding:8px 15px;
+
+    border:1px solid var(--border);
+    border-radius:100px;
+
+    background:#fff;
+
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+}
+
+.pill.blue{
+    color:var(--navy);
+    border-color:#9fb9d0;
+}
+
+.pill.red{
+    color:var(--red);
+    border-color:#f1afb3;
+}
+
+.pill.cream{
+    color:#775f3c;
+    background:var(--cream);
+    border-color:var(--cream-dark);
+}
+
+.title-number{
+    position:absolute;
+    right:7vw;
+    bottom:110px;
+
+    font-family:var(--display);
+    font-size:120px;
+    font-weight:700;
+
+    color:var(--navy);
+    opacity:.035;
+}
+
+/* ==========================================================
+   CONTENT CARDS
+   ========================================================== */
+
+.content-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:16px;
+
+    margin-top:27px;
+}
+
+.card{
+    position:relative;
+
+    padding:20px 21px;
+
+    background:#fff;
+
+    border:1px solid var(--border);
+    border-radius:8px;
+
+    box-shadow:0 7px 20px rgba(8,43,80,.035);
+}
+
+.card::before{
+    content:"";
+
+    position:absolute;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:3px;
+
+    border-radius:8px 8px 0 0;
+
+    background:var(--navy);
+}
+
+.card.red::before{
+    background:var(--red);
+}
+
+.card.cream{
+    background:var(--cream-light);
+    border-color:var(--cream-dark);
+}
+
+.card-kicker{
+    margin-bottom:8px;
+
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+
+    color:var(--red);
+}
+
+.card-title{
+    margin-bottom:9px;
+
+    font-family:var(--display);
+    font-size:24px;
+    font-weight:700;
+
+    color:var(--navy-dark);
+}
+
+.card-text{
+    margin:0;
+
+    font-size:14.5px;
+    line-height:1.58;
+
+    color:var(--muted);
+}
+
+.example{
+    margin-top:13px;
+
+    padding-top:12px;
+
+    border-top:1px solid var(--border);
+
+    font-family:var(--display);
+    font-size:19px;
+    line-height:1.4;
+
+    color:var(--ink);
+}
+
+.blue-word{
+    color:var(--navy);
+    font-weight:700;
+}
+
+.red-word{
+    color:var(--red);
+    font-weight:700;
+}
+
+/* ==========================================================
+   FORM / GRAMMAR BLOCKS
+   ========================================================== */
+
+.grammar-stack{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+
+    max-width:960px;
+    margin-top:25px;
+}
+
+.grammar-row{
+    display:grid;
+    grid-template-columns:145px 1fr;
+
+    align-items:stretch;
+
+    border:1px solid var(--border);
+    border-radius:8px;
+
+    overflow:hidden;
+
+    background:#fff;
+}
+
+.grammar-label{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:16px;
+
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+
+    background:var(--navy);
+    color:#fff;
+}
+
+.grammar-row:nth-child(2) .grammar-label{
+    background:var(--red);
+}
+
+.grammar-row:nth-child(3) .grammar-label{
+    background:var(--navy-dark);
+}
+
+.grammar-content{
+    padding:15px 20px;
+}
+
+.formula{
+    margin-bottom:6px;
+
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.06em;
+
+    color:var(--navy);
+}
+
+.formula-example{
+    font-family:var(--display);
+    font-size:21px;
+
+    color:var(--ink);
+}
+
+/* ==========================================================
+   NOTES / RULES
+   ========================================================== */
+
+.rule-box{
+    max-width:900px;
+
+    margin-top:23px;
+    padding:17px 20px;
+
+    background:var(--cream);
+
+    border:1px solid var(--cream-dark);
+    border-left:5px solid var(--red);
+    border-radius:5px;
+
+    font-size:14px;
+    line-height:1.6;
+
+    color:#554a3b;
+}
+
+.rule-box strong{
+    color:var(--red-dark);
+}
+
+.academic-note{
+    max-width:920px;
+
+    margin-top:20px;
+    padding:17px 19px;
+
+    border-left:4px solid var(--navy);
+
+    background:#edf4fa;
+
+    font-family:var(--display);
+    font-size:20px;
+    line-height:1.45;
+
+    color:var(--navy-dark);
+}
+
+/* ==========================================================
+   TIMELINE
+   ========================================================== */
+
+.timeline{
+    position:relative;
+
+    max-width:920px;
+
+    margin-top:36px;
+    padding-top:30px;
+}
+
+.timeline-line{
+    position:absolute;
+
+    left:2%;
+    right:2%;
+    top:57px;
+
+    height:2px;
+
+    background:#b9c9d7;
+}
+
+.timeline-points{
+    position:relative;
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+
+    gap:22px;
+}
+
+.time-point{
+    text-align:center;
+}
+
+.time-dot{
+    width:17px;
+    height:17px;
+
+    margin:18px auto;
+
+    border:4px solid #fff;
+    border-radius:50%;
+
+    background:var(--navy);
+
+    box-shadow:0 0 0 2px var(--navy);
+}
+
+.time-point:last-child .time-dot{
+    background:var(--red);
+    box-shadow:0 0 0 2px var(--red);
+}
+
+.time-label{
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+
+    color:var(--muted);
+}
+
+.time-copy{
+    margin-top:8px;
+
+    font-family:var(--display);
+    font-size:18px;
+
+    color:var(--navy-dark);
+}
+
+/* ==========================================================
+   SIGNAL WORDS
+   ========================================================== */
+
+.signal-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+
+    gap:12px;
+
+    max-width:900px;
+    margin-top:25px;
+}
+
+.signal{
+    padding:18px;
+
+    text-align:center;
+
+    background:#fff;
+
+    border:1px solid var(--border);
+    border-radius:8px;
+}
+
+.signal:nth-child(odd){
+    background:var(--cream-light);
+    border-color:var(--cream-dark);
+}
+
+.signal-word{
+    display:block;
+
+    margin-bottom:4px;
+
+    font-family:var(--display);
+    font-size:24px;
+    font-weight:700;
+
+    color:var(--navy-dark);
+}
+
+.signal:nth-child(3n) .signal-word{
+    color:var(--red);
+}
+
+.signal-use{
+    font-size:10px;
+    font-weight:600;
+    line-height:1.4;
+
+    color:var(--muted);
+}
+
+/* ==========================================================
+   EXERCISES
+   ========================================================== */
+
+.exercise-wrap{
+    max-width:840px;
+    margin-top:24px;
+}
+
+.exercise-progress{
+    margin-bottom:10px;
+
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:.17em;
+    text-transform:uppercase;
+
+    color:var(--navy-soft);
+}
+
+.exercise-card{
+    position:relative;
+
+    padding:27px 29px;
+
+    background:var(--cream);
+
+    border:1px solid var(--cream-dark);
+    border-radius:10px;
+
+    box-shadow:var(--shadow);
+
+    overflow:hidden;
+}
+
+.exercise-card::before{
+    content:"";
+
+    position:absolute;
+    left:0;
+    top:0;
+
+    width:100%;
+    height:5px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--navy) 0%,
+            var(--navy) 78%,
+            var(--red) 78%
+        );
+}
+
+.exercise-label{
+    margin-bottom:10px;
+
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+
+    color:var(--red);
+}
+
+.exercise-question{
+    margin-bottom:22px;
+
+    font-family:var(--display);
+    font-size:clamp(22px,2.7vw,29px);
+    line-height:1.3;
+
+    color:var(--navy-dark);
+}
+
+.options{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.option{
+    padding:11px 18px;
+
+    border:1px solid #cdbfa8;
+    border-radius:5px;
+
+    background:#fffdf8;
+
+    color:var(--ink);
+
+    font-size:12px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:
+        transform .15s,
+        background .15s,
+        color .15s,
+        border .15s;
+}
+
+.option:hover:not(:disabled){
+    transform:translateY(-1px);
+
+    border-color:var(--navy);
+
+    color:var(--navy);
+}
+
+.option.correct{
+    background:var(--success);
+    border-color:var(--success);
+    color:#fff;
+}
+
+.option.wrong{
+    background:var(--red);
+    border-color:var(--red);
+    color:#fff;
+}
+
+.option:disabled{
+    cursor:default;
+}
+
+.feedback{
+    min-height:28px;
+
+    margin-top:18px;
+
+    font-size:13px;
+    line-height:1.55;
+
+    color:#655b4c;
+}
+
+.feedback strong{
+    color:var(--navy-dark);
+}
+
+.exercise-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+
+    gap:12px;
+
+    margin-top:21px;
+}
+
+.score{
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+
+    color:var(--navy-soft);
+}
+
+.next-exercise,
+.retry{
+    padding:10px 18px;
+
+    border:none;
+    border-radius:4px;
+
+    background:var(--navy-dark);
+
+    color:#fff;
+
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+
+    cursor:pointer;
+}
+
+.next-exercise{
+    opacity:0;
+    pointer-events:none;
+}
+
+.next-exercise.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.next-exercise:hover,
+.retry:hover{
+    background:var(--red);
+}
+
+/* ==========================================================
+   SORT ACTIVITY
+   ========================================================== */
+
+.sort-wrap{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+
+    margin-top:23px;
+}
+
+.sort-status{
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+
+    color:var(--navy-soft);
+}
+
+.sort-deck{
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+
+    min-height:45px;
+}
+
+.chip{
+    padding:9px 14px;
+
+    background:var(--cream-light);
+
+    border:1px solid var(--cream-dark);
+    border-radius:100px;
+
+    color:var(--ink);
+
+    font-size:12px;
+
+    cursor:pointer;
+
+    transition:.15s;
+}
+
+.chip:hover{
+    border-color:var(--navy);
+}
+
+.chip.selected{
+    background:var(--navy);
+    border-color:var(--navy);
+
+    color:#fff;
+}
+
+.lockers{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+
+    gap:15px;
+}
+
+.locker{
+    min-height:190px;
+
+    padding:18px;
+
+    border:2px dashed #afc0d0;
+    border-radius:8px;
+
+    background:#fff;
+
+    cursor:pointer;
+}
+
+.locker:hover{
+    border-color:var(--navy);
+}
+
+.locker.pp{
+    background:#f4f8fc;
+    border-color:#8aacc9;
+}
+
+.locker.past{
+    background:var(--cream-light);
+    border-color:#d7c6ab;
+}
+
+.locker-title{
+    margin-bottom:10px;
+
+    font-family:var(--display);
+    font-size:21px;
+    font-weight:700;
+
+    color:var(--navy-dark);
+}
+
+.locker.past .locker-title{
+    color:var(--red-dark);
+}
+
+.locker-item{
+    margin-bottom:8px;
+
+    padding:8px 10px;
+
+    border-radius:5px;
+
+    font-size:11px;
+    line-height:1.45;
+
+    color:var(--muted);
+}
+
+
+/* Correct classification */
+
+.locker-item.correct-placement{
+    background:#e8f4ee;
+
+    border-left:4px solid var(--success);
+
+    color:#245f48;
+}
+
+
+/* Wrong classification */
+
+.locker-item.wrong-placement{
+    background:#fff0f0;
+
+    border-left:4px solid var(--red);
+
+    color:#a32730;
+}
+
+.shake{
+    animation:shake .3s;
+}
+
+@keyframes shake{
+    0%,100%{transform:translateX(0)}
+    25%{transform:translateX(-5px)}
+    75%{transform:translateX(5px)}
+}
+
+/* ==========================================================
+   SENTENCE BUILDER
+   ========================================================== */
+
+.builder-area{
+    min-height:65px;
+
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+
+    gap:8px;
+
+    margin-bottom:17px;
+    padding:15px;
+
+    background:#fffaf1;
+
+    border:1px dashed #c6b79d;
+    border-radius:7px;
+}
+
+.placeholder{
+    font-family:var(--display);
+    font-size:17px;
+    font-style:italic;
+
+    color:#907f68;
+}
+
+.placed{
+    padding:7px 11px;
+
+    border-radius:4px;
+
+    background:var(--navy);
+
+    color:#fff;
+
+    font-size:12px;
+    font-weight:600;
+}
+
+/* ==========================================================
+   FINISH / SCORE
+   ========================================================== */
+
+.finished{
+    text-align:center;
+    padding:18px 5px;
+}
+
+.big-score{
+    font-family:var(--display);
+    font-size:54px;
+    font-weight:700;
+
+    color:var(--navy-dark);
+}
+
+.finished-copy{
+    margin:5px 0 15px;
+
+    font-family:var(--display);
+    font-size:19px;
+
+    color:var(--muted);
+}
+
+/* ==========================================================
+   NAVIGATION
+   ========================================================== */
+
+.nav-bar{
+    position:fixed;
+    z-index:50;
+
+    left:50%;
+    bottom:20px;
+
+    transform:translateX(-50%);
+
+    display:flex;
+    align-items:center;
+
+    gap:16px;
+
+    padding:9px 17px;
+
+    border:1px solid var(--border);
+    border-radius:40px;
+
+    background:rgba(255,255,255,.94);
+
+    box-shadow:0 8px 26px rgba(8,43,80,.12);
+
+    backdrop-filter:blur(12px);
+}
+
+.nav-btn{
+    width:34px;
+    height:34px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border:1px solid var(--navy);
+    border-radius:50%;
+
+    background:#fff;
+
+    color:var(--navy);
+
+    cursor:pointer;
+
+    transition:.15s;
+}
+
+.nav-btn:hover:not(:disabled){
+    background:var(--navy);
+    color:#fff;
+}
+
+.nav-btn:disabled{
+    opacity:.25;
+    cursor:default;
+}
+
+.nav-btn svg{
+    width:13px;
+    height:13px;
+
+    fill:currentColor;
+}
+
+.dots{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:7px;
+}
+
+.dot{
+    width:6px;
+    height:6px;
+
+    padding:0;
+
+    border:none;
+    border-radius:50%;
+
+    background:#c5d0d9;
+
+    cursor:pointer;
+}
+
+.dot.active{
+    width:21px;
+
+    border-radius:10px;
+
+    background:var(--red);
+}
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media(max-width:720px){
+
+    .grammar-row{
+        grid-template-columns:1fr;
+    }
+
+    .grammar-label{
+        justify-content:flex-start;
+    }
+
+    .lockers{
+        grid-template-columns:1fr;
+    }
+
+    .timeline-points{
+        grid-template-columns:1fr;
+    }
+
+    .timeline-line{
+        display:none;
+    }
+
+    .time-dot{
+        margin:10px auto;
+    }
+
+    .title-number{
+        display:none;
+    }
+}
+
+@media(max-width:500px){
+
+    .slide{
+        padding:
+            30px
+            22px
+            105px;
+    }
+
+    .nav-bar{
+        gap:10px;
+        padding:8px 12px;
+    }
+
+    .dots{
+        gap:5px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+        animation:none!important;
+        transition:none!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-stripe"></div>
+
+<svg width="0" height="0" style="position:absolute">
+    <symbol id="arrow-left" viewBox="0 0 24 24">
+        <path d="M15.5 4l-8 8 8 8 1.4-1.4L10.3 12l6.6-6.6z"/>
+    </symbol>
+
+    <symbol id="arrow-right" viewBox="0 0 24 24">
+        <path d="M8.5 4l8 8-8 8-1.4-1.4L13.1 12 6.5 5.4z"/>
+    </symbol>
+</svg>
+
+
+<div class="deck" id="deck">
+
+    <!-- ======================================================
+         SLIDE 1
+         ====================================================== -->
+
+    <section class="slide s-title active" data-slide="0">
+
+        <div class="left-rule"></div>
+        <div class="corner-arc"></div>
+
+        <div class="title-small">
+            Academic English · Grammar Masterclass
+        </div>
+
+        <h1 class="title-main">
+            <span class="present">PRESENT</span><br>
+            <span class="perfect">PERFECT</span>
+        </h1>
+
+        <div class="title-rule"></div>
+
+        <p class="subtitle">
+            Connecting past events with the present:
+            experience, unfinished time, duration and present results.
+        </p>
+
+        <div class="preview-row">
+            <span class="pill blue">HAVE / HAS</span>
+            <span class="pill red">PAST PARTICIPLE</span>
+            <span class="pill cream">INTERACTIVE PRACTICE</span>
+        </div>
+
+        <div class="title-number">01</div>
+
+    </section>
+
+
+    <!-- ======================================================
+         SLIDE 2 — FORM
+         ====================================================== -->
+
+    <section class="slide" data-slide="1">
+
+        <div class="corner-arc"></div>
+
+        <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            FOUNDATION · 02 / 09
+        </div>
+
+        <h2 class="headline">
+            The Architecture of the Present Perfect
+        </h2>
+
+        <p class="dek">
+            The Present Perfect is formed with
+            <strong>have / has + past participle</strong>.
+            The auxiliary changes according to the subject;
+            the past participle stays the same.
+        </p>
+
+
+        <div class="grammar-stack">
+
+            <div class="grammar-row">
+
+                <div class="grammar-label">
+                    Affirmative
+                </div>
+
+                <div class="grammar-content">
+
+                    <div class="formula">
+                        SUBJECT + HAVE / HAS + PAST PARTICIPLE
+                    </div>
+
+                    <div class="formula-example">
+                        She
+                        <span class="blue-word">has completed</span>
+                        the assignment.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="grammar-row">
+
+                <div class="grammar-label">
+                    Negative
+                </div>
+
+                <div class="grammar-content">
+
+                    <div class="formula">
+                        SUBJECT + HAVE / HAS + NOT + PAST PARTICIPLE
+                    </div>
+
+                    <div class="formula-example">
+                        They
+                        <span class="red-word">haven't finished</span>
+                        the report.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="grammar-row">
+
+                <div class="grammar-label">
+                    Question
+                </div>
+
+                <div class="grammar-content">
+
+                    <div class="formula">
+                        HAVE / HAS + SUBJECT + PAST PARTICIPLE?
+                    </div>
+
+                    <div class="formula-example">
+                        <span class="blue-word">Have you seen</span>
+                        this documentary?
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="rule-box">
+            <strong>Essential rule:</strong>
+            <em>Have</em> is used with
+            I, you, we and they.
+            <em>Has</em> is used with
+            he, she and it.
+        </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         SLIDE 3 — USES
+         ====================================================== -->
+
+    <section class="slide" data-slide="2">
+
+        <div class="corner-arc"></div>
+
+        <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            MEANING · 03 / 09
+        </div>
+
+        <h2 class="headline">
+            When Do We Use It?
+        </h2>
+
+        <p class="dek">
+            The Present Perfect looks backwards,
+            but its meaning is connected to
+            <strong>now</strong>.
+            The exact past time is usually not the main focus.
+        </p>
+
+
+        <div class="content-grid">
+
+            <div class="card">
+
+                <div class="card-kicker">
+                    Use 01
+                </div>
+
+                <div class="card-title">
+                    Life Experience
+                </div>
+
+                <p class="card-text">
+                    Experiences that happened at some point
+                    before now when the exact time is not stated.
+                </p>
+
+                <div class="example">
+                    I
+                    <span class="blue-word">have visited</span>
+                    Cambridge twice.
+                </div>
+
+            </div>
+
+
+            <div class="card red">
+
+                <div class="card-kicker">
+                    Use 02
+                </div>
+
+                <div class="card-title">
+                    Present Result
+                </div>
+
+                <p class="card-text">
+                    A past action matters because its result
+                    is important now.
+                </p>
+
+                <div class="example">
+                    She
+                    <span class="red-word">has lost</span>
+                    her keys.
+                </div>
+
+            </div>
+
+
+            <div class="card cream">
+
+                <div class="card-kicker">
+                    Use 03
+                </div>
+
+                <div class="card-title">
+                    Unfinished Time
+                </div>
+
+                <p class="card-text">
+                    An action happened during a period
+                    that has not finished yet.
+                </p>
+
+                <div class="example">
+                    We
+                    <span class="blue-word">have studied</span>
+                    three units this week.
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-kicker">
+                    Use 04
+                </div>
+
+                <div class="card-title">
+                    Duration Until Now
+                </div>
+
+                <p class="card-text">
+                    A situation began in the past and continues
+                    into the present.
+                </p>
+
+                <div class="example">
+                    He
+                    <span class="red-word">has lived</span>
+                    here for six years.
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         SLIDE 4 — TIME CONNECTION
+         ====================================================== -->
+
+    <section class="slide" data-slide="3">
+
+        <div class="corner-arc"></div>
+
+        <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            TIME CONNECTION · 04 / 09
+        </div>
+
+        <h2 class="headline">
+            Past Action. Present Connection.
+        </h2>
+
+        <p class="dek">
+            The most important idea is not simply that something
+            happened in the past. The Present Perfect shows that
+            the past event is still relevant to the present.
+        </p>
+
+
+        <div class="timeline">
+
+            <div class="timeline-line"></div>
+
+            <div class="timeline-points">
+
+                <div class="time-point">
+
+                    <div class="time-label">
+                        Past
+                    </div>
+
+                    <div class="time-dot"></div>
+
+                    <div class="time-copy">
+                        The action begins
+                        or happens.
+                    </div>
+
+                </div>
+
+
+                <div class="time-point">
+
+                    <div class="time-label">
+                        Connection
+                    </div>
+
+                    <div class="time-dot"></div>
+
+                    <div class="time-copy">
+                        The exact past moment
+                        is not the focus.
+                    </div>
+
+                </div>
+
+
+                <div class="time-point">
+
+                    <div class="time-label">
+                        Now
+                    </div>
+
+                    <div class="time-dot"></div>
+
+                    <div class="time-copy">
+                        The experience, result
+                        or situation matters now.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="academic-note">
+            “I have lost my passport” means the loss happened
+            before now — and the passport is still missing now.
+        </div>
+
+
+        <div class="rule-box">
+            <strong>Compare:</strong>
+            “I lost my passport yesterday” uses the
+            <strong>Past Simple</strong> because
+            <em>yesterday</em> identifies a finished past time.
+        </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         SLIDE 5 — SIGNAL WORDS
+         ====================================================== -->
+
+    <section class="slide" data-slide="4">
+
+        <div class="corner-arc"></div>
+
+        <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            LANGUAGE SIGNALS · 05 / 09
+        </div>
+
+        <h2 class="headline">
+            Words That Often Travel With It
+        </h2>
+
+        <p class="dek">
+            These expressions frequently appear with the
+            Present Perfect. They are useful clues, but always
+            consider the meaning of the whole sentence.
+        </p>
+
+
+        <div class="signal-grid">
+
+            <div class="signal">
+                <span class="signal-word">ever</span>
+                <span class="signal-use">
+                    experience questions
+                </span>
+            </div>
+
+            <div class="signal">
+                <span class="signal-word">never</span>
+                <span class="signal-use">
+                    no experience before now
+                </span>
+            </div>
+
+            <div class="signal">
+                <span class="signal-word">just</span>
+                <span class="signal-use">
+                    very recent action
+                </span>
+            </div>
+
+            <div class="signal">
+                <span class="signal-word">already</span>
+                <span class="signal-use">
+                    sooner than expected
+                </span>
+            </div>
+
+            <div class="signal">
+                <span class="signal-word">yet</span>
+                <span class="signal-use">
+                    questions and negatives
+                </span>
+            </div>
+
+            <div class="signal">
+                <span class="signal-word">since</span>
+                <span class="signal-use">
+                    starting point
+                </span>
+            </div>
+
+            <div class="signal">
+                <span class="signal-word">for</span>
+                <span class="signal-use">
+                    length of time
+                </span>
+            </div>
+
+            <div class="signal">
+                <span class="signal-word">so far</span>
+                <span class="signal-use">
+                    until this moment
+                </span>
+            </div>
+
+            <div class="signal">
+                <span class="signal-word">recently</span>
+                <span class="signal-use">
+                    recent period
+                </span>
+            </div>
+
+            <div class="signal">
+                <span class="signal-word">lately</span>
+                <span class="signal-use">
+                    recent ongoing period
+                </span>
+            </div>
+
+        </div>
+
+
+        <div class="rule-box">
+            <strong>Since vs For:</strong>
+            use <em>since</em> for the starting point
+            (“since 2022”) and <em>for</em> for the duration
+            (“for four years”).
+        </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         SLIDE 6 — COMMON MISTAKES
+         ====================================================== -->
+
+    <section class="slide" data-slide="5">
+
+        <div class="corner-arc"></div>
+
+        <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            PRECISION · 06 / 09
+        </div>
+
+        <h2 class="headline">
+            Mistakes Strong Students Avoid
+        </h2>
+
+        <p class="dek">
+            Most Present Perfect errors come from the auxiliary,
+            the participle, or mixing the tense with a finished
+            past-time expression.
+        </p>
+
+
+        <div class="content-grid">
+
+            <div class="card cream">
+
+                <div class="card-kicker">
+                    Error 01
+                </div>
+
+                <div class="card-title">
+                    Missing Auxiliary
+                </div>
+
+                <p class="card-text">
+                    ✗ She finished the project already.
+                    <br><br>
+                    ✓ She
+                    <span class="blue-word">
+                        has already finished
+                    </span>
+                    the project.
+                </p>
+
+            </div>
+
+
+            <div class="card red">
+
+                <div class="card-kicker">
+                    Error 02
+                </div>
+
+                <div class="card-title">
+                    Wrong Participle
+                </div>
+
+                <p class="card-text">
+                    ✗ He has went home.
+                    <br><br>
+                    ✓ He
+                    <span class="red-word">
+                        has gone
+                    </span>
+                    home.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-kicker">
+                    Error 03
+                </div>
+
+                <div class="card-title">
+                    Finished Past Time
+                </div>
+
+                <p class="card-text">
+                    ✗ I have seen her yesterday.
+                    <br><br>
+                    ✓ I
+                    <span class="blue-word">
+                        saw her yesterday.
+                    </span>
+                </p>
+
+            </div>
+
+
+            <div class="card cream">
+
+                <div class="card-kicker">
+                    Extra Precision
+                </div>
+
+                <div class="card-title">
+                    Been vs Gone
+                </div>
+
+                <p class="card-text">
+                    <strong>has been to</strong> =
+                    visited and returned.
+                    <br><br>
+                    <strong>has gone to</strong> =
+                    is there now or is on the way.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="academic-note">
+            Finished time → Past Simple.
+            Unspecified past with a connection to now →
+            Present Perfect.
+        </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         SLIDE 7 — QUIZ
+         ====================================================== -->
+
+    <section class="slide" data-slide="6">
+
+        <div class="corner-arc"></div>
+
+        <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            PRACTICE · 07 / 09
+        </div>
+
+        <h2 class="headline">
+            Exercise 1 — Choose the Best Answer
+        </h2>
+
+        <p class="dek">
+            Complete each sentence using the correct
+            Present Perfect form.
+        </p>
+
+        <div class="exercise-wrap" id="quiz-wrap"></div>
+
+    </section>
+
+
+    <!-- ======================================================
+         SLIDE 8 — SORT
+         ====================================================== -->
+
+    <section class="slide" data-slide="7">
+
+        <div class="corner-arc"></div>
+
+        <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            PRACTICE · 08 / 09
+        </div>
+
+        <h2 class="headline">
+            Exercise 2 — Present Perfect or Past Simple?
+        </h2>
+
+        <p class="dek">
+            Select a sentence, then place it in the correct
+            category. Look carefully at time expressions
+            and the connection to the present.
+        </p>
+
+        <div class="sort-wrap" id="sort-wrap"></div>
+
+    </section>
+
+
+    <!-- ======================================================
+         SLIDE 9 — BUILDER + TRUE/FALSE
+         ====================================================== -->
+
+    <section class="slide" data-slide="8">
+
+        <div class="corner-arc"></div>
+
+        <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            FINAL CHALLENGE · 09 / 09
+        </div>
+
+        <h2 class="headline">
+            Exercise 3 — Build &amp; Judge
+        </h2>
+
+        <p class="dek">
+            First build each sentence in the correct order.
+            Then complete the final accuracy challenge.
+        </p>
+
+        <div class="exercise-wrap" id="builder-wrap"></div>
+
+    </section>
+
+</div>
+
+
+<!-- ==========================================================
+     BOTTOM NAVIGATION
+     ========================================================== -->
+
+<div class="nav-bar">
+
+    <button
+        class="nav-btn"
+        id="btn-prev"
+        type="button"
+        aria-label="Previous slide">
+
+        <svg>
+            <use href="#arrow-left"></use>
+        </svg>
+
+    </button>
+
+    <div class="dots" id="dots"></div>
+
+    <button
+        class="nav-btn"
+        id="btn-next"
+        type="button"
+        aria-label="Next slide">
+
+        <svg>
+            <use href="#arrow-right"></use>
+        </svg>
+
+    </button>
+
+</div>
+
+
+<script>
+(function(){
+
+"use strict";
+
+
+/* ==========================================================
+   UTILITIES
+   ========================================================== */
+
+function shuffle(array){
+
+    var a = array.slice();
+
+    for(var i = a.length - 1; i > 0; i--){
+
+        var j = Math.floor(Math.random() * (i + 1));
+
+        var temp = a[i];
+        a[i] = a[j];
+        a[j] = temp;
+    }
+
+    return a;
+}
+
+
+/* ==========================================================
+   EXERCISE 1 — MULTIPLE CHOICE
+   ========================================================== */
+
+var quizData = [
+
+    {
+        question:
+        "She ___ already finished the reading assignment.",
+
+        options:[
+            "has",
+            "have",
+            "is",
+            "did"
+        ],
+
+        answer:"has",
+
+        note:
+        "Use 'has' with she: She has already finished."
+    },
+
+    {
+        question:
+        "We have ___ that film three times.",
+
+        options:[
+            "seen",
+            "saw",
+            "see",
+            "seeing"
+        ],
+
+        answer:"seen",
+
+        note:
+        "'Seen' is the past participle of 'see'."
+    },
+
+    {
+        question:
+        "___ you ever visited England?",
+
+        options:[
+            "Have",
+            "Has",
+            "Did",
+            "Are"
+        ],
+
+        answer:"Have",
+
+        note:
+        "Questions use Have/Has + subject + past participle."
+    },
+
+    {
+        question:
+        "My brother hasn't called me ___.",
+
+        options:[
+            "yet",
+            "yesterday",
+            "ago",
+            "last"
+        ],
+
+        answer:"yet",
+
+        note:
+        "'Yet' is commonly used in Present Perfect negatives and questions."
+    },
+
+    {
+        question:
+        "They ___ lived in this city for seven years.",
+
+        options:[
+            "have",
+            "has",
+            "are",
+            "did"
+        ],
+
+        answer:"have",
+
+        note:
+        "The plural subject 'they' takes 'have'."
+    },
+
+    {
+        question:
+        "He has ___ his wallet, so he can't pay.",
+
+        options:[
+            "lost",
+            "lose",
+            "losing",
+            "loseed"
+        ],
+
+        answer:"lost",
+
+        note:
+        "'Lost' is the past participle of 'lose'."
+    },
+
+    {
+        question:
+        "I have known her ___ 2021.",
+
+        options:[
+            "since",
+            "for",
+            "during",
+            "ago"
+        ],
+
+        answer:"since",
+
+        note:
+        "'Since' introduces the starting point: since 2021."
+    },
+
+    {
+        question:
+        "We have studied English ___ four years.",
+
+        options:[
+            "for",
+            "since",
+            "from",
+            "ago"
+        ],
+
+        answer:"for",
+
+        note:
+        "'For' expresses a period or duration: for four years."
+    },
+
+    {
+        question:
+        "Which sentence is correct?",
+
+        options:[
+            "I have never eaten sushi.",
+            "I never have ate sushi.",
+            "I have never ate sushi.",
+            "I has never eaten sushi."
+        ],
+
+        answer:"I have never eaten sushi.",
+
+        note:
+        "Correct structure: subject + have + never + past participle."
+    },
+
+    {
+        question:
+        "She ___ just arrived at the station.",
+
+        options:[
+            "has",
+            "have",
+            "did",
+            "was"
+        ],
+
+        answer:"has",
+
+        note:
+        "'Just' can show a very recent event: She has just arrived."
+    }
+
+];
+
+
+var qIndex = 0;
+var qScore = 0;
+
+var quizWrap =
+    document.getElementById("quiz-wrap");
+
+
+function renderQuiz(){
+
+    if(qIndex >= quizData.length){
+
+        quizWrap.innerHTML =
+            '<div class="exercise-card finished">' +
+                '<div class="exercise-label">Exercise complete</div>' +
+                '<div class="big-score">' +
+                    qScore + ' / ' + quizData.length +
+                '</div>' +
+                '<div class="finished-copy">' +
+                    'Present Perfect accuracy score' +
+                '</div>' +
+                '<button class="retry" id="quiz-retry" type="button">' +
+                    'Try Again' +
+                '</button>' +
+            '</div>';
+
+        document
+            .getElementById("quiz-retry")
+            .addEventListener("click", function(){
+
+                qIndex = 0;
+                qScore = 0;
+
+                renderQuiz();
+            });
+
+        return;
+    }
+
+
+    var q = quizData[qIndex];
+
+
+    quizWrap.innerHTML =
+
+        '<div class="exercise-progress">' +
+            'Question ' +
+            (qIndex + 1) +
+            ' of ' +
+            quizData.length +
+        '</div>' +
+
+        '<div class="exercise-card">' +
+
+            '<div class="exercise-label">' +
+                'Choose the best answer' +
+            '</div>' +
+
+            '<div class="exercise-question">' +
+                q.question +
+            '</div>' +
+
+            '<div class="options">' +
+
+                q.options.map(function(option){
+
+                    return (
+                        '<button ' +
+                        'class="option" ' +
+                        'type="button" ' +
+                        'data-option="' +
+                        option.replace(/"/g,"&quot;") +
+                        '">' +
+                        option +
+                        '</button>'
+                    );
+
+                }).join("") +
+
+            '</div>' +
+
+            '<div class="feedback" aria-live="polite"></div>' +
+
+            '<div class="exercise-footer">' +
+
+                '<div class="score">' +
+                    'Score: ' +
+                    qScore +
+                    ' / ' +
+                    quizData.length +
+                '</div>' +
+
+                '<button ' +
+                    'class="next-exercise" ' +
+                    'id="quiz-next" ' +
+                    'type="button">' +
+                    'Next Question' +
+                '</button>' +
+
+            '</div>' +
+
+        '</div>';
+
+
+    var buttons =
+        quizWrap.querySelectorAll(".option");
+
+    var feedback =
+        quizWrap.querySelector(".feedback");
+
+    var nextButton =
+        document.getElementById("quiz-next");
+
+
+    buttons.forEach(function(button){
+
+        button.addEventListener("click", function(){
+
+            buttons.forEach(function(b){
+                b.disabled = true;
+            });
+
+
+            var selected =
+                button.getAttribute("data-option");
+
+
+            if(selected === q.answer){
+
+                button.classList.add("correct");
+
+                qScore++;
+
+                feedback.innerHTML =
+                    "<strong>Correct.</strong> " +
+                    q.note;
+
+            }else{
+
+                button.classList.add("wrong");
+
+
+                buttons.forEach(function(b){
+
+                    if(
+                        b.getAttribute("data-option")
+                        === q.answer
+                    ){
+                        b.classList.add("correct");
+                    }
+
+                });
+
+
+                feedback.innerHTML =
+                    "<strong>Review.</strong> " +
+                    q.note;
+            }
+
+
+            nextButton.classList.add("show");
+        });
+    });
+
+
+    nextButton.addEventListener("click", function(){
+
+        qIndex++;
+
+        renderQuiz();
+    });
+}
+
+
+renderQuiz();
+
+
+/* ==========================================================
+   EXERCISE 2 — SORT
+   PRESENT PERFECT VS PAST SIMPLE
+   ========================================================== */
+
+var sortData = [
+
+    {
+        text:
+        "I have visited London three times.",
+
+        category:"perfect"
+    },
+
+    {
+        text:
+        "I visited London in 2024.",
+
+        category:"past"
+    },
+
+    {
+        text:
+        "She has just completed her exam.",
+
+        category:"perfect"
+    },
+
+    {
+        text:
+        "She completed her exam yesterday.",
+
+        category:"past"
+    },
+
+    {
+        text:
+        "We have known each other for six years.",
+
+        category:"perfect"
+    },
+
+    {
+        text:
+        "We met at university six years ago.",
+
+        category:"past"
+    },
+
+    {
+        text:
+        "Have you ever tried Indian food?",
+
+        category:"perfect"
+    },
+
+    {
+        text:
+        "Did you try that restaurant last Saturday?",
+
+        category:"past"
+    }
+
+];
+
+
+var sortState =
+    sortData.map(function(item,index){
+
+        return {
+            id:index,
+            text:item.text,
+
+            /* Correct category */
+            category:item.category,
+
+            /* Has the student placed it? */
+            placed:false,
+
+            /* Where did the STUDENT place it? */
+            placedIn:null,
+
+            /* Was that choice correct? */
+            isCorrect:null
+        };
+
+    });
+
+
+var selectedChip = null;
+var sortCorrect = 0;
+var sortMistakes = 0;
+
+var sortWrap =
+    document.getElementById("sort-wrap");
+
+
+function renderSort(){
+
+    var remaining =
+        sortState.filter(function(item){
+            return !item.placed;
+        });
+
+
+    var deckHTML =
+
+        remaining.map(function(item){
+
+            return (
+                '<button ' +
+                'class="chip" ' +
+                'type="button" ' +
+                'data-id="' +
+                item.id +
+                '">' +
+                item.text +
+                '</button>'
+            );
+
+        }).join("");
+
+
+    if(!deckHTML){
+
+        deckHTML =
+            '<span class="sort-status">' +
+                'All sentences classified.' +
+            '</span>';
+    }
+
+
+    function placedItems(category){
+
+    return sortState
+        .filter(function(item){
+
+            return (
+                item.placed &&
+                item.placedIn === category
+            );
+
+        })
+        .map(function(item){
+
+            var mark =
+                item.isCorrect
+                ? '✓ '
+                : '✕ ';
+
+
+            var resultClass =
+                item.isCorrect
+                ? 'correct-placement'
+                : 'wrong-placement';
+
+
+            return (
+                '<div class="locker-item ' +
+                    resultClass +
+                    '">' +
+                    mark +
+                    item.text +
+                '</div>'
+            );
+
+        })
+        .join("");
+}
+
+
+    var totalPlaced =
+        sortState.filter(function(item){
+            return item.placed;
+        }).length;
+
+
+    sortWrap.innerHTML =
+
+        '<div class="sort-status">' +
+            'Classified: ' +
+            totalPlaced +
+            ' / ' +
+            sortState.length +
+            ' · Correct: ' +
+            sortCorrect +
+            ' · Attempts missed: ' +
+            sortMistakes +
+        '</div>' +
+
+        '<div class="sort-deck">' +
+            deckHTML +
+        '</div>' +
+
+        '<div class="lockers">' +
+
+            '<div ' +
+                'class="locker pp" ' +
+                'id="perfect-locker" ' +
+                'tabindex="0">' +
+
+                '<div class="locker-title">' +
+                    'Present Perfect' +
+                '</div>' +
+
+                placedItems("perfect") +
+
+            '</div>' +
+
+            '<div ' +
+                'class="locker past" ' +
+                'id="past-locker" ' +
+                'tabindex="0">' +
+
+                '<div class="locker-title">' +
+                    'Past Simple' +
+                '</div>' +
+
+                placedItems("past") +
+
+            '</div>' +
+
+        '</div>';
+
+
+    if(remaining.length === 0){
+
+        sortWrap.innerHTML +=
+
+            '<div class="exercise-card finished">' +
+
+                '<div class="exercise-label">' +
+                    'Classification complete' +
+                '</div>' +
+
+                '<div class="big-score">' +
+                    sortCorrect +
+                    ' / ' +
+                    sortState.length +
+                '</div>' +
+
+                '<div class="finished-copy">' +
+                    'Correct placements' +
+                '</div>' +
+
+                '<button ' +
+                    'class="retry" ' +
+                    'id="sort-retry" ' +
+                    'type="button">' +
+                    'Reset Activity' +
+                '</button>' +
+
+            '</div>';
+
+
+        document
+            .getElementById("sort-retry")
+            .addEventListener("click", function(){
+
+                sortState.forEach(function(item){
+
+                    item.placed = false;
+                    item.placedIn = null;
+                    item.isCorrect = null;
+
+                });
+
+                selectedChip = null;
+                sortCorrect = 0;
+                sortMistakes = 0;
+
+                renderSort();
+            });
+    }
+
+
+    sortWrap
+        .querySelectorAll(".chip")
+        .forEach(function(chip){
+
+            chip.addEventListener("click", function(){
+
+                sortWrap
+                    .querySelectorAll(".chip")
+                    .forEach(function(c){
+                        c.classList.remove("selected");
+                    });
+
+
+                var id =
+                    chip.getAttribute("data-id");
+
+
+                if(selectedChip === id){
+
+                    selectedChip = null;
+
+                }else{
+
+                    selectedChip = id;
+
+                    chip.classList.add("selected");
+                }
+
+            });
+
+        });
+
+
+    function tryPlace(category, locker){
+
+        if(selectedChip === null){
+            return;
+        }
+
+
+        var item =
+            sortState.find(function(data){
+
+                return (
+                    String(data.id) ===
+                    String(selectedChip)
+                );
+            });
+
+
+        if(!item){
+            return;
+        }
+
+
+        /*
+   Accept whatever box the student chooses.
+*/
+
+item.placed = true;
+
+item.placedIn = category;
+
+
+/*
+   Check whether the student's choice
+   was correct or incorrect.
+*/
+
+if(item.category === category){
+
+    item.isCorrect = true;
+
+    sortCorrect++;
+
+}else{
+
+    item.isCorrect = false;
+
+    sortMistakes++;
+}
+
+
+/*
+   Clear the selected sentence
+   and refresh the activity.
+*/
+
+selectedChip = null;
+
+renderSort();
+    }
+
+
+    var perfectLocker =
+        document.getElementById("perfect-locker");
+
+    var pastLocker =
+        document.getElementById("past-locker");
+
+
+    if(perfectLocker){
+
+        perfectLocker.addEventListener(
+            "click",
+            function(){
+                tryPlace(
+                    "perfect",
+                    perfectLocker
+                );
+            }
+        );
+    }
+
+
+    if(pastLocker){
+
+        pastLocker.addEventListener(
+            "click",
+            function(){
+                tryPlace(
+                    "past",
+                    pastLocker
+                );
+            }
+        );
+    }
+}
+
+
+renderSort();
+
+
+/* ==========================================================
+   EXERCISE 3 — SENTENCE BUILDER
+   ========================================================== */
+
+var builderData = [
+
+    [
+        "She",
+        "has",
+        "already",
+        "finished",
+        "the assignment"
+    ],
+
+    [
+        "Have",
+        "you",
+        "ever",
+        "visited",
+        "London"
+    ],
+
+    [
+        "They",
+        "have",
+        "lived",
+        "here",
+        "for ten years"
+    ],
+
+    [
+        "He",
+        "has",
+        "just",
+        "left",
+        "the building"
+    ],
+
+    [
+        "We",
+        "have",
+        "never",
+        "seen",
+        "that film"
+    ]
+
+];
+
+
+var builderState =
+    builderData.map(function(sentence){
+
+        return {
+
+            words:sentence,
+
+            placed:0,
+
+            mistakes:0,
+
+            remaining:
+                shuffle(
+                    sentence.map(function(word,index){
+
+                        return {
+                            word:word,
+                            index:index
+                        };
+
+                    })
+                )
+        };
+
+    });
+
+
+var builderIndex = 0;
+var perfectBuilds = 0;
+
+var builderWrap =
+    document.getElementById("builder-wrap");
+
+
+function renderBuilder(){
+
+    if(builderIndex >= builderState.length){
+
+        renderTrueFalse();
+
+        return;
+    }
+
+
+    var item =
+        builderState[builderIndex];
+
+
+    var built =
+        item.words.slice(
+            0,
+            item.placed
+        );
+
+
+    var builtHTML =
+
+        built.length
+
+        ? built.map(function(word){
+
+            return (
+                '<span class="placed">' +
+                    word +
+                '</span>'
+            );
+
+        }).join("")
+
+        : '<span class="placeholder">' +
+            'Choose the words in the correct order…' +
+          '</span>';
+
+
+    var complete =
+        item.placed ===
+        item.words.length;
+
+
+    var optionsHTML =
+
+        item.remaining.map(function(data){
+
+            return (
+                '<button ' +
+                'class="chip" ' +
+                'type="button" ' +
+                'data-word-index="' +
+                data.index +
+                '">' +
+                data.word +
+                '</button>'
+            );
+
+        }).join("");
+
+
+    builderWrap.innerHTML =
+
+        '<div class="exercise-progress">' +
+            'Sentence ' +
+            (builderIndex + 1) +
+            ' of ' +
+            builderState.length +
+        '</div>' +
+
+        '<div class="exercise-card">' +
+
+            '<div class="exercise-label">' +
+                'Build the Present Perfect sentence' +
+            '</div>' +
+
+            '<div class="builder-area">' +
+                builtHTML +
+            '</div>' +
+
+            (
+                complete
+                ? ""
+                :
+                '<div class="options">' +
+                    optionsHTML +
+                '</div>'
+            ) +
+
+            '<div class="feedback">' +
+
+                (
+                    complete
+
+                    ? (
+                        item.mistakes === 0
+
+                        ? '<strong>Excellent.</strong> Perfect word order.'
+
+                        : '<strong>Completed.</strong> ' +
+                          'You made ' +
+                          item.mistakes +
+                          ' incorrect selection(s).'
+                    )
+
+                    : ""
+                ) +
+
+            '</div>' +
+
+            '<div class="exercise-footer">' +
+
+                '<div class="score">' +
+                    'Perfect builds: ' +
+                    perfectBuilds +
+                    ' / ' +
+                    builderData.length +
+                '</div>' +
+
+                '<button ' +
+                    'class="next-exercise ' +
+                    (complete ? "show" : "") +
+                    '" ' +
+                    'id="builder-next" ' +
+                    'type="button">' +
+
+                    (
+                        builderIndex ===
+                        builderData.length - 1
+
+                        ? "Final Check"
+
+                        : "Next Sentence"
+                    ) +
+
+                '</button>' +
+
+            '</div>' +
+
+        '</div>';
+
+
+    if(!complete){
+
+        builderWrap
+            .querySelectorAll(".chip")
+            .forEach(function(chip){
+
+                chip.addEventListener(
+                    "click",
+                    function(){
+
+                        var clickedIndex =
+                            Number(
+                                chip.getAttribute(
+                                    "data-word-index"
+                                )
+                            );
+
+
+                        if(
+                            clickedIndex ===
+                            item.placed
+                        ){
+
+                            item.remaining =
+                                item.remaining.filter(
+                                    function(data){
+
+                                        return (
+                                            data.index !==
+                                            clickedIndex
+                                        );
+
+                                    }
+                                );
+
+
+                            item.placed++;
+
+
+                            if(
+                                item.placed ===
+                                item.words.length &&
+                                item.mistakes === 0
+                            ){
+                                perfectBuilds++;
+                            }
+
+
+                            renderBuilder();
+
+                        }else{
+
+                            item.mistakes++;
+
+                            chip.classList.add(
+                                "shake"
+                            );
+
+
+                            setTimeout(
+                                function(){
+
+                                    chip.classList.remove(
+                                        "shake"
+                                    );
+
+                                },
+                                300
+                            );
+                        }
+                    }
+                );
+            });
+    }
+
+
+    var next =
+        document.getElementById(
+            "builder-next"
+        );
+
+
+    if(next){
+
+        next.addEventListener(
+            "click",
+            function(){
+
+                builderIndex++;
+
+                renderBuilder();
+            }
+        );
+    }
+}
+
+
+renderBuilder();
+
+
+/* ==========================================================
+   FINAL TRUE / FALSE CHALLENGE
+   ========================================================== */
+
+var tfData = [
+
+    {
+        sentence:
+        "She has went to the library.",
+
+        correct:false,
+
+        explanation:
+        "Use the past participle 'gone': She has gone to the library."
+    },
+
+    {
+        sentence:
+        "I have known him for five years.",
+
+        correct:true,
+
+        explanation:
+        "Correct. 'For five years' expresses duration continuing until now."
+    },
+
+    {
+        sentence:
+        "We have visited them yesterday.",
+
+        correct:false,
+
+        explanation:
+        "'Yesterday' is a finished past time, so use Past Simple: We visited them yesterday."
+    },
+
+    {
+        sentence:
+        "Have you ever eaten Korean food?",
+
+        correct:true,
+
+        explanation:
+        "Correct Present Perfect question about life experience."
+    },
+
+    {
+        sentence:
+        "He has just finished his homework.",
+
+        correct:true,
+
+        explanation:
+        "Correct. 'Just' commonly describes a very recent event."
+    },
+
+    {
+        sentence:
+        "She have already read the book.",
+
+        correct:false,
+
+        explanation:
+        "With 'she', use 'has': She has already read the book."
+    }
+
+];
+
+
+var tfIndex = 0;
+var tfScore = 0;
+
+
+function renderTrueFalse(){
+
+    if(tfIndex >= tfData.length){
+
+        builderWrap.innerHTML =
+
+            '<div class="exercise-card finished">' +
+
+                '<div class="exercise-label">' +
+                    'Grammar masterclass complete' +
+                '</div>' +
+
+                '<div class="big-score">' +
+                    tfScore +
+                    ' / ' +
+                    tfData.length +
+                '</div>' +
+
+                '<div class="finished-copy">' +
+                    'Final accuracy score' +
+                '</div>' +
+
+                '<button ' +
+                    'class="retry" ' +
+                    'id="tf-retry" ' +
+                    'type="button">' +
+                    'Run Final Check Again' +
+                '</button>' +
+
+            '</div>';
+
+
+        document
+            .getElementById("tf-retry")
+            .addEventListener(
+                "click",
+                function(){
+
+                    tfIndex = 0;
+                    tfScore = 0;
+
+                    renderTrueFalse();
+                }
+            );
+
+
+        return;
+    }
+
+
+    var item =
+        tfData[tfIndex];
+
+
+    builderWrap.innerHTML =
+
+        '<div class="exercise-progress">' +
+            'Final Check · ' +
+            (tfIndex + 1) +
+            ' of ' +
+            tfData.length +
+        '</div>' +
+
+        '<div class="exercise-card">' +
+
+            '<div class="exercise-label">' +
+                'Correct or Incorrect?' +
+            '</div>' +
+
+            '<div class="exercise-question">' +
+                '"' +
+                item.sentence +
+                '"' +
+            '</div>' +
+
+            '<div class="options">' +
+
+                '<button ' +
+                    'class="option" ' +
+                    'type="button" ' +
+                    'data-value="true">' +
+                    'Correct' +
+                '</button>' +
+
+                '<button ' +
+                    'class="option" ' +
+                    'type="button" ' +
+                    'data-value="false">' +
+                    'Incorrect' +
+                '</button>' +
+
+            '</div>' +
+
+            '<div class="feedback"></div>' +
+
+            '<div class="exercise-footer">' +
+
+                '<div class="score">' +
+                    'Score: ' +
+                    tfScore +
+                    ' / ' +
+                    tfData.length +
+                '</div>' +
+
+                '<button ' +
+                    'class="next-exercise" ' +
+                    'id="tf-next" ' +
+                    'type="button">' +
+                    'Next' +
+                '</button>' +
+
+            '</div>' +
+
+        '</div>';
+
+
+    var buttons =
+        builderWrap.querySelectorAll(
+            ".option"
+        );
+
+    var feedback =
+        builderWrap.querySelector(
+            ".feedback"
+        );
+
+    var next =
+        document.getElementById(
+            "tf-next"
+        );
+
+
+    buttons.forEach(function(button){
+
+        button.addEventListener(
+            "click",
+            function(){
+
+                buttons.forEach(
+                    function(b){
+                        b.disabled = true;
+                    }
+                );
+
+
+                var chosen =
+                    button.getAttribute(
+                        "data-value"
+                    ) === "true";
+
+
+                if(chosen === item.correct){
+
+                    button.classList.add(
+                        "correct"
+                    );
+
+                    tfScore++;
+
+                    feedback.innerHTML =
+                        "<strong>Correct.</strong> " +
+                        item.explanation;
+
+                }else{
+
+                    button.classList.add(
+                        "wrong"
+                    );
+
+
+                    buttons.forEach(
+                        function(b){
+
+                            var value =
+                                b.getAttribute(
+                                    "data-value"
+                                ) === "true";
+
+
+                            if(
+                                value ===
+                                item.correct
+                            ){
+                                b.classList.add(
+                                    "correct"
+                                );
+                            }
+                        }
+                    );
+
+
+                    feedback.innerHTML =
+                        "<strong>Review.</strong> " +
+                        item.explanation;
+                }
+
+
+                next.classList.add(
+                    "show"
+                );
+            }
+        );
+    });
+
+
+    next.addEventListener(
+        "click",
+        function(){
+
+            tfIndex++;
+
+            renderTrueFalse();
+        }
+    );
+}
+
+
+/* ==========================================================
+   SLIDE NAVIGATION
+   ========================================================== */
+
+var slides =
+    Array.prototype.slice.call(
+        document.querySelectorAll(
+            ".slide"
+        )
+    );
+
+var dotsContainer =
+    document.getElementById(
+        "dots"
+    );
+
+var currentSlide = 0;
+
+
+slides.forEach(function(slide,index){
+
+    var dot =
+        document.createElement(
+            "button"
+        );
+
+    dot.className =
+        "dot" +
+        (
+            index === 0
+            ? " active"
+            : ""
+        );
+
+    dot.type =
+        "button";
+
+    dot.setAttribute(
+        "aria-label",
+        "Go to slide " +
+        (index + 1)
+    );
+
+
+    dot.addEventListener(
+        "click",
+        function(){
+
+            goToSlide(index);
+        }
+    );
+
+
+    dotsContainer.appendChild(dot);
+});
+
+
+var dots =
+    Array.prototype.slice.call(
+        dotsContainer.children
+    );
+
+
+var previousButton =
+    document.getElementById(
+        "btn-prev"
+    );
+
+var nextButton =
+    document.getElementById(
+        "btn-next"
+    );
+
+
+function goToSlide(index){
+
+    if(
+        index < 0 ||
+        index >= slides.length
+    ){
+        return;
+    }
+
+
+    slides[currentSlide]
+        .classList.remove(
+            "active"
+        );
+
+    dots[currentSlide]
+        .classList.remove(
+            "active"
+        );
+
+
+    currentSlide =
+        index;
+
+
+    slides[currentSlide]
+        .classList.add(
+            "active"
+        );
+
+    dots[currentSlide]
+        .classList.add(
+            "active"
+        );
+
+
+    previousButton.disabled =
+        currentSlide === 0;
+
+    nextButton.disabled =
+        currentSlide ===
+        slides.length - 1;
+}
+
+
+previousButton.addEventListener(
+    "click",
+    function(){
+
+        goToSlide(
+            currentSlide - 1
+        );
+    }
+);
+
+
+nextButton.addEventListener(
+    "click",
+    function(){
+
+        goToSlide(
+            currentSlide + 1
+        );
+    }
+);
+
+
+previousButton.disabled = true;
+
+
+/* Keyboard navigation */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "ArrowRight"){
+
+            goToSlide(
+                currentSlide + 1
+            );
+        }
+
+        if(event.key === "ArrowLeft"){
+
+            goToSlide(
+                currentSlide - 1
+            );
+        }
+    }
+);
+
+
+/* Touch navigation */
+
+var touchStartX = null;
+
+
+document.addEventListener(
+    "touchstart",
+    function(event){
+
+        touchStartX =
+            event.changedTouches[0]
+                .clientX;
+    },
+    {
+        passive:true
+    }
+);
+
+
+document.addEventListener(
+    "touchend",
+    function(event){
+
+        if(touchStartX === null){
+            return;
+        }
+
+
+        var difference =
+            event.changedTouches[0]
+                .clientX -
+            touchStartX;
+
+
+        if(
+            Math.abs(difference) >
+            60
+        ){
+
+            if(difference < 0){
+
+                goToSlide(
+                    currentSlide + 1
+                );
+
+            }else{
+
+                goToSlide(
+                    currentSlide - 1
+                );
+            }
+        }
+
+
+        touchStartX = null;
+    },
+    {
+        passive:true
+    }
+);
+
+})();
+</script>
+
+</body>
+</html>
